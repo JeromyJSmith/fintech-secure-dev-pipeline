@@ -1,0 +1,31 @@
+{
+  "workspace": {
+    "name": "fintech-secure-dev-pipeline",
+    "description": "Secure development pipeline for fintech applications",
+    "services": {
+      "payments-api": {
+        "type": "nodejs",
+        "version": "18",
+        "packageManager": "pnpm",
+        "path": "./payments-api"
+      },
+      "risk-engine": {
+        "type": "python",
+        "version": "3.11",
+        "packageManager": "uv",
+        "path": "./risk-engine"
+      }
+    },
+    "hooks": {
+      "pre-commit": [
+        "security-scan",
+        "lint",
+        "test"
+      ],
+      "pre-push": [
+        "full-test-suite",
+        "security-audit"
+      ]
+    }
+  }
+}
